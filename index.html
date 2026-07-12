@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abubakar Shadab — WordPress Integration &amp; Automation Specialist</title>
+<meta name="description" content="Portfolio of Syed Muhammad Abu Bakar Shadab — WordPress, WooCommerce and automation specialist." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F8FA;
+    --bg-panel:#FFFFFF;
+    --ink:#1A1D23;
+    --ink-soft:#5B6472;
+    --line:#D7DCE3;
+    --wire:#A7B3C2;
+    --teal:#0F6E6E;
+    --teal-soft:#E4F2F1;
+    --amber:#E8A33D;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.02em;
+  }
+  .eyebrow{
+    color:var(--teal);
+    text-transform:lowercase;
+  }
+  a{color:inherit;}
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,248,250,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px;}
+  .brand span{color:var(--teal);}
+  .nav-links{display:flex; gap:28px; align-items:center;}
+  .nav-links a{
+    font-size:14px; text-decoration:none; color:var(--ink-soft); font-weight:500;
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 18px;
+    border-radius:8px;
+    font-size:14px; font-weight:600;
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--ink); color:#fff;}
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(26,29,35,0.18);}
+  .btn-ghost{border-color:var(--line); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* HERO */
+  .hero{padding:76px 0 40px;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center;
+  }
+  .tag-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;}
+  .pill{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px;
+    padding:4px 10px; border-radius:100px;
+    background:var(--teal-soft); color:var(--teal);
+    border:1px solid rgba(15,110,110,0.15);
+  }
+  .hero h1{
+    font-size:42px; line-height:1.12; font-weight:700; margin-bottom:18px;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--teal);
+  }
+  .hero p.lead{
+    font-size:16.5px; color:var(--ink-soft); max-width:480px; margin-bottom:28px;
+  }
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
+
+  /* DIAGRAM */
+  .diagram-card{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .diagram-card .cap{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink-soft);
+    margin-bottom:10px; display:flex; justify-content:space-between;
+  }
+  .node{
+    fill:var(--bg-panel); stroke:var(--wire); stroke-width:1.4;
+  }
+  .node-label{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; fill:var(--ink);
+  }
+  .node-sub{
+    font-family:'JetBrains Mono', monospace; font-size:8.5px; fill:var(--ink-soft);
+  }
+  .wire{
+    fill:none; stroke:var(--wire); stroke-width:1.4; stroke-dasharray:4 4;
+  }
+  .pulse{
+    fill:var(--amber);
+  }
+
+  /* SECTIONS */
+  section{padding:64px 0;}
+  .section-head{margin-bottom:34px;}
+  .section-head .mono.eyebrow{display:block; margin-bottom:8px;}
+  .section-head h2{font-size:26px;}
+
+  /* PROJECTS */
+  .project{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+    margin-bottom:18px;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:22px;
+  }
+  .project-index{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px; color:var(--wire); font-weight:500;
+    padding-top:3px;
+  }
+  .project h3{font-size:18px; margin-bottom:6px;}
+  .project .role{color:var(--teal); font-size:13px; font-weight:600; margin-bottom:12px; font-family:'JetBrains Mono',monospace;}
+  .project p{color:var(--ink-soft); font-size:14.5px; margin:0 0 14px;}
+  .stack-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .stack-row span{
+    font-family:'JetBrains Mono',monospace; font-size:11px;
+    padding:3px 9px; border-radius:100px;
+    border:1px solid var(--line); color:var(--ink-soft);
+  }
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
+  }
+  .skill-card{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px;
+  }
+  .skill-card .mono.eyebrow{margin-bottom:10px; display:block;}
+  .skill-card ul{margin:0; padding:0; list-style:none;}
+  .skill-card li{
+    font-size:14px; padding:5px 0; color:var(--ink);
+    border-top:1px dashed var(--line);
+  }
+  .skill-card li:first-child{border-top:none;}
+
+  /* EXPERIENCE */
+  .timeline{border-left:1px dashed var(--wire); margin-left:6px;}
+  .tl-item{position:relative; padding:0 0 32px 26px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:-5px; top:4px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--teal); border:2px solid var(--bg);
+    box-shadow:0 0 0 1px var(--teal);
+  }
+  .tl-item .mono{color:var(--ink-soft); display:block; margin-bottom:4px;}
+  .tl-item h3{font-size:16.5px; margin-bottom:6px;}
+  .tl-item p{color:var(--ink-soft); font-size:14px; margin:0;}
+
+  /* CONTACT */
+  .contact-card{
+    background:var(--ink); color:#fff;
+    border-radius:14px; padding:44px;
+    display:grid; grid-template-columns:1.2fr 1fr; gap:32px; align-items:center;
+  }
+  .contact-card h2{color:#fff; font-size:26px; margin-bottom:10px;}
+  .contact-card p{color:#B9C0CB; font-size:14.5px; max-width:400px;}
+  .contact-links{display:flex; flex-direction:column; gap:10px;}
+  .contact-links a{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 16px; border-radius:8px;
+    background:rgba(255,255,255,0.06);
+    text-decoration:none; font-size:14px; font-weight:500;
+    border:1px solid rgba(255,255,255,0.1);
+    transition:background .15s ease;
+  }
+  .contact-links a:hover{background:rgba(255,255,255,0.12);}
+  .contact-links .mono{color:#8993A2;}
+
+  footer{
+    padding:28px 0 50px; text-align:center;
+    color:var(--ink-soft); font-size:13px;
+  }
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .contact-card{grid-template-columns:1fr;}
+    .project{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .hero h1{font-size:32px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .pulse{animation:none !important;}
+  }
+
+  @keyframes travel1{
+    0%{ offset-distance:0%; opacity:0; }
+    5%{ opacity:1; }
+    95%{ opacity:1; }
+    100%{ offset-distance:100%; opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">abubakar<span>.dev</span></div>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a href="resume.pdf" class="btn btn-ghost" style="padding:8px 14px;">Resume ↓</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tag-row">
+        <span class="pill">open to remote</span>
+        <span class="pill">open to relocation</span>
+      </div>
+      <h1>I connect WordPress<br>to <em>everything else.</em></h1>
+      <p class="lead">WordPress &amp; PHP developer who architects custom WooCommerce systems and wires them into CRMs, payment platforms, and automation tools — so stores and membership sites run themselves.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">View case studies</a>
+        <a href="mailto:abubakarshahdab@gmail.com" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="diagram-card">
+      <div class="cap"><span>// integration-map.svg</span><span>live</span></div>
+      <svg viewBox="0 0 380 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="p1" d="M 70 60 C 130 60, 130 60, 190 60" />
+          <path id="p2" d="M 190 60 C 250 60, 250 60, 310 40" />
+          <path id="p3" d="M 190 60 C 250 60, 250 60, 310 90" />
+          <path id="p4" d="M 190 60 C 190 120, 190 120, 190 150" />
+          <path id="p5" d="M 190 150 C 250 150, 250 150, 310 150" />
+          <path id="p6" d="M 190 150 C 130 150, 130 150, 70 190" />
+          <path id="p7" d="M 190 150 C 250 150, 250 190, 310 210" />
+        </defs>
+
+        <use href="#p1" class="wire"/>
+        <use href="#p2" class="wire"/>
+        <use href="#p3" class="wire"/>
+        <use href="#p4" class="wire"/>
+        <use href="#p5" class="wire"/>
+        <use href="#p6" class="wire"/>
+        <use href="#p7" class="wire"/>
+
+        <circle class="pulse" r="3">
+          <animateMotion dur="3.4s" repeatCount="indefinite" begin="0s">
+            <mpath href="#p1"/>
+          </animateMotion>
+        </circle>
+        <circle class="pulse" r="3">
+          <animateMotion dur="3.4s" repeatCount="indefinite" begin="0.4s">
+            <mpath href="#p4"/>
+          </animateMotion>
+        </circle>
+        <circle class="pulse" r="3">
+          <animateMotion dur="3.4s" repeatCount="indefinite" begin="0.8s">
+            <mpath href="#p3"/>
+          </animateMotion>
+        </circle>
+        <circle class="pulse" r="3">
+          <animateMotion dur="3.4s" repeatCount="indefinite" begin="1.2s">
+            <mpath href="#p7"/>
+          </animateMotion>
+        </circle>
+
+        <rect class="node" x="10" y="42" width="60" height="36" rx="6"/>
+        <text class="node-label" x="40" y="58" text-anchor="middle">Store</text>
+        <text class="node-sub" x="40" y="70" text-anchor="middle">WooCommerce</text>
+
+        <rect class="node" x="160" y="42" width="60" height="36" rx="6"/>
+        <text class="node-label" x="190" y="58" text-anchor="middle">WP Core</text>
+        <text class="node-sub" x="190" y="70" text-anchor="middle">PHP / ACF</text>
+
+        <rect class="node" x="160" y="132" width="60" height="36" rx="6"/>
+        <text class="node-label" x="190" y="148" text-anchor="middle">REST API</text>
+        <text class="node-sub" x="190" y="160" text-anchor="middle">webhooks</text>
+
+        <rect class="node" x="310" y="22" width="60" height="36" rx="6"/>
+        <text class="node-label" x="340" y="38" text-anchor="middle">CRM</text>
+        <text class="node-sub" x="340" y="50" text-anchor="middle">leads</text>
+
+        <rect class="node" x="310" y="72" width="60" height="36" rx="6"/>
+        <text class="node-label" x="340" y="88" text-anchor="middle">Stripe</text>
+        <text class="node-sub" x="340" y="100" text-anchor="middle">payments</text>
+
+        <rect class="node" x="310" y="132" width="60" height="36" rx="6"/>
+        <text class="node-label" x="340" y="148" text-anchor="middle">n8n</text>
+        <text class="node-sub" x="340" y="160" text-anchor="middle">automation</text>
+
+        <rect class="node" x="310" y="192" width="60" height="36" rx="6"/>
+        <text class="node-label" x="340" y="208" text-anchor="middle">Xero</text>
+        <text class="node-sub" x="340" y="220" text-anchor="middle">accounting</text>
+
+        <rect class="node" x="10" y="172" width="60" height="36" rx="6"/>
+        <text class="node-label" x="40" y="188" text-anchor="middle">Members</text>
+        <text class="node-sub" x="40" y="200" text-anchor="middle">PMPro</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono eyebrow">// case studies</span>
+      <h2>Systems built, not just sites</h2>
+    </div>
+
+    <div class="project">
+      <div class="project-index">01</div>
+      <div>
+        <h3>Custom shipping engine for a multi-tier delivery matrix</h3>
+        <div class="role">UK Stove &amp; Fireplace Retailer — WooCommerce Plugin, built from scratch</div>
+        <p>WooCommerce's built-in shipping rules couldn't handle a four-tier delivery matrix with non-stacking pricing and postcode-based routing. Built a custom plugin that evaluates delivery type, location, and cart contents together, including logic to block quotes entirely for a restricted delivery tier.</p>
+        <div class="stack-row">
+          <span>WooCommerce</span><span>PHP</span><span>Shipping API</span><span>Postcode routing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-index">02</div>
+      <div>
+        <h3>B2B trader portal architecture &amp; delivery plan</h3>
+        <div class="role">Trade Supply Client — WooCommerce Subscriptions + B2BKing + Xero</div>
+        <p>Scoped a wholesale trader portal from the ground up: subscription-based accounts, tiered B2B pricing, and two-way accounting sync to Xero via MyWorks. Delivered a 96-hour phased implementation plan so the client could sequence budget and rollout with confidence.</p>
+        <div class="stack-row">
+          <span>WooCommerce Subscriptions</span><span>B2BKing</span><span>MyWorks / Xero</span><span>Technical scoping</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-index">03</div>
+      <div>
+        <h3>Membership site with a live property importer</h3>
+        <div class="role">UK Arts Membership Organization — WordPress + Paid Memberships Pro</div>
+        <p>Built and maintain a membership site with ACF field mapping for an automated property-listing importer, role-based dashboard access for members, and a zero-downtime migration of the live Stripe payment integration to a new merchant account.</p>
+        <div class="stack-row">
+          <span>ACF</span><span>Paid Memberships Pro</span><span>Stripe</span><span>Data migration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono eyebrow">// stack</span>
+      <h2>What I build with</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="mono eyebrow">wordpress &amp; e-commerce</span>
+        <ul>
+          <li>Headless &amp; classic WordPress</li>
+          <li>WooCommerce (custom plugin development)</li>
+          <li>MemberPress / Paid Memberships Pro</li>
+          <li>ACF, WPML, custom theme development</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <span class="mono eyebrow">automation &amp; integration</span>
+        <ul>
+          <li>REST APIs &amp; webhooks</li>
+          <li>Make.com, n8n, GoHighLevel</li>
+          <li>CRM integrations (Xero, Dynamics)</li>
+          <li>Gravity Forms + payload delivery</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <span class="mono eyebrow">languages &amp; tools</span>
+        <ul>
+          <li>PHP, JavaScript, MySQL</li>
+          <li>Git</li>
+          <li>Stripe payment integration</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <span class="mono eyebrow">seo</span>
+        <ul>
+          <li>On-page &amp; technical SEO</li>
+          <li>Keyword research &amp; site audits</li>
+          <li>Link building</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono eyebrow">// experience</span>
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="mono">2024 — present</span>
+        <h3>Web Developer, TriCosmic</h3>
+        <p>Custom WooCommerce systems, membership sites, and integration work across multiple UK client accounts.</p>
+      </div>
+      <div class="tl-item">
+        <span class="mono">2023 — 2024</span>
+        <h3>API Integration Specialist, FunnelandAutomation.com</h3>
+        <p>Connected WordPress and WooCommerce sites to CRMs and marketing automation platforms to streamline lead capture.</p>
+      </div>
+      <div class="tl-item">
+        <span class="mono">2022 — 2023</span>
+        <h3>SEO Specialist, AlWahid Media</h3>
+        <p>On-page, off-page, and technical SEO, including keyword research, audits, and link building.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div>
+        <h2>Let's build something that runs itself.</h2>
+        <p>Open to remote roles and relocation — Canada, UK, USA, UAE and beyond. Reach out any time.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:abubakarshahdab@gmail.com"><span>Email</span><span class="mono">abubakarshahdab@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/abubakar-shadab/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="mono">/in/abubakar-shadab</span></a>
+        <a href="https://github.com/abubakar-shadab" target="_blank" rel="noopener"><span>GitHub</span><span class="mono">@abubakar-shadab</span></a>
+        <a href="resume.pdf"><span>Resume</span><span class="mono">download ↓</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Syed Muhammad Abu Bakar Shadab — Lahore, Pakistan
+  </div>
+</footer>
+
+</body>
+</html>
